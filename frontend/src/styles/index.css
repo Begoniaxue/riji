@@ -237,18 +237,63 @@ html, body {
   gap: 12px;
 }
 
+.diary-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+}
+
 .diary-card {
+  position: relative;
+  z-index: 2;
   background: #ffffff;
   border-radius: 12px;
   padding: 16px;
   cursor: pointer;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-  transition: transform 0.15s, box-shadow 0.15s;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
-.diary-card:active {
-  transform: scale(0.98);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+.diary-actions {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 160px;
+  display: flex;
+  z-index: 1;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.action-btn {
+  flex: 1;
+  height: 100%;
+  width: 80px;
+  border: none;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s, filter 0.2s;
+}
+
+.action-btn:active {
+  filter: brightness(0.9);
+}
+
+.action-edit {
+  background: #007aff;
+}
+
+.action-delete {
+  background: #ff3b30;
 }
 
 .diary-card-header {

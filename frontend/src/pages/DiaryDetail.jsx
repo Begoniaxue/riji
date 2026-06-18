@@ -25,16 +25,6 @@ export default function DiaryDetail() {
     }
   }
 
-  const handleDelete = () => {
-    if (!confirm('确定要删除这篇日记吗？')) return
-    diaryApi.deleteDiary(id).then(() => {
-      alert('删除成功')
-      navigate('/')
-    }).catch(() => {
-      alert('删除失败')
-    })
-  }
-
   const getMoodLabel = (moodValue) => {
     const mood = MOOD_OPTIONS.find(m => m.value === moodValue)
     return mood ? `${mood.value} ${mood.label}` : moodValue
@@ -61,20 +51,7 @@ export default function DiaryDetail() {
       <header className="page-header">
         <button className="btn-back" onClick={() => navigate(-1)}>‹</button>
         <h1>日记详情</h1>
-        <div className="header-actions">
-          <button
-            className="btn-action"
-            onClick={() => navigate(`/edit/${diary.id}`)}
-          >
-            编辑
-          </button>
-          <button
-            className="btn-action btn-danger"
-            onClick={handleDelete}
-          >
-            删除
-          </button>
-        </div>
+        <div style={{ width: 32 }} />
       </header>
 
       <div className="detail-content">
