@@ -112,7 +112,7 @@ export default function DiaryList() {
 
     let shouldOpen
     if (wasOpen) {
-      shouldOpen = offsetX > -threshold
+      shouldOpen = offsetX < threshold
     } else {
       shouldOpen = offsetX < -threshold
     }
